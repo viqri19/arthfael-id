@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Portofolio — ARTHFAEL.ID | Karya Kreatif &amp; Digital</title>
+<meta name="description" content="Seluruh karya ARTHFAEL.ID: website, aplikasi, dan konten kreatif untuk brand serta institusi." />
+<link rel="icon" href="/assets/img/favicon.png" type="image/png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+/* ============ ARTHFAEL — Portofolio (satu file: HTML+CSS+JS) ============ */
+:root{
+  --bg:#000; --ink:#fff; --muted:#a5a5a5; --muted2:#757575;
+  --accent:#ff7425; --accent-2:#ff8e5e;
+  --line:rgba(255,255,255,.14); --line-soft:rgba(255,255,255,.08);
+  --panel:#0e0e0e; --panel-2:#151515;
+  --font:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --maxw:1240px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--font);font-size:16px;line-height:1.6;font-weight:400;color:var(--ink);background:var(--bg);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;background:none;border:0;color:inherit}
+::selection{background:var(--accent);color:#000}
+h1,h2,h3,h4{line-height:1.04;font-weight:800;letter-spacing:-.02em}
+.container{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 40px}
+.section{padding:clamp(64px,8vw,120px) 0;position:relative}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:16px 30px;transition:transform .3s var(--ease),background .3s,color .3s,border-color .3s}
+.btn svg{width:16px;height:16px}
+.btn--primary{background:var(--accent);color:#000}
+.btn--primary:hover{background:#fff;transform:translateY(-2px)}
+.btn--secondary{border:1px solid rgba(255,255,255,.3);color:#fff}
+.btn--secondary:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+
+/* sub-title pill */
+.sub-title{display:inline-flex;align-items:center;gap:9px;font-weight:600;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);border:1px solid rgba(255,116,37,.4);border-radius:999px;padding:9px 18px}
+.sub-title svg{width:13px;height:13px;color:var(--accent)}
+.sub-title.plain{border:0;padding:0;color:var(--accent)}
+.stroke{color:transparent;-webkit-text-stroke:1.4px rgba(255,255,255,.55)}
+
+/* preloader */
+#preloader{position:fixed;inset:0;z-index:9999;background:#000;display:grid;place-items:center;transition:opacity .6s var(--ease),visibility .6s}
+#preloader.done{opacity:0;visibility:hidden}
+.loader-ring{width:46px;height:46px;border-radius:50%;border:3px solid rgba(255,255,255,.15);border-top-color:var(--accent);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* cursor */
+.mouseCursor{position:fixed;top:0;left:0;border-radius:50%;pointer-events:none;z-index:9998;will-change:transform;opacity:0;transition:opacity .3s}
+.cursor-outer{width:40px;height:40px;border:1.5px solid rgba(255,255,255,.6);margin:-20px 0 0 -20px;transition:opacity .3s,width .2s,height .2s,margin .2s,background .2s,border-color .2s}
+.cursor-inner{width:8px;height:8px;background:var(--accent);margin:-4px 0 0 -4px;display:grid;place-items:center}
+.cursor-inner span{display:none;font-size:9px;font-weight:700;color:#000;letter-spacing:.04em}
+body.cursor-on .mouseCursor{opacity:1}
+.cursor-outer.hover{width:70px;height:70px;margin:-35px 0 0 -35px;background:rgba(255,116,37,.16);border-color:var(--accent)}
+.cursor-outer.drag{width:74px;height:74px;margin:-37px 0 0 -37px;background:var(--accent);border-color:var(--accent)}
+.cursor-outer.drag+.cursor-inner span{display:block}
+@media (hover:none),(max-width:991px){.mouseCursor{display:none!important}}
+
+/* header */
+.header{position:fixed;inset:0 0 auto 0;z-index:1000;padding:26px 0;transition:background .4s var(--ease),padding .4s,border-color .4s;border-bottom:1px solid transparent}
+.header.scrolled{background:rgba(0,0,0,.85);backdrop-filter:blur(14px);padding:16px 0;border-color:var(--line-soft)}
+.nav{display:flex;align-items:center;justify-content:space-between}
+.navbar__logo img{height:40px;width:auto}
+.navbar__options{display:flex;align-items:center;gap:18px}
+.nav-desktop{display:flex;align-items:center;gap:30px}
+.nav-desktop a{font-size:.92rem;font-weight:500;color:rgba(255,255,255,.8);transition:color .2s}
+.nav-desktop a:hover,.nav-desktop a.active{color:#fff}
+.menu-btn{width:54px;height:54px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;gap:0;transition:border-color .3s,background .3s}
+.menu-btn:hover{border-color:var(--accent)}
+.menu-btn i{display:block;width:20px;height:2px;background:#fff;border-radius:2px;margin:3px 0;transition:transform .3s,opacity .3s}
+.menu-btn:hover i{background:var(--accent)}
+@media(max-width:991px){.nav-desktop{display:none}}
+
+/* offcanvas */
+.offcanvas{position:fixed;inset:0;z-index:1200;background:#050505;transform:translateX(100%);transition:transform .55s var(--ease);display:flex;flex-direction:column;padding:34px 40px;overflow:auto}
+.offcanvas.open{transform:none}
+.offcanvas__top{display:flex;align-items:center;justify-content:space-between;margin-bottom:50px}
+.offcanvas__top img{height:40px}
+.offcanvas__close{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center}
+.offcanvas__close:hover{border-color:var(--accent);color:var(--accent)}
+.offcanvas__close svg{width:22px;height:22px}
+.offcanvas__links{display:flex;flex-direction:column}
+.offcanvas__links a{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800;letter-spacing:-.02em;color:#fff;padding:14px 0;border-bottom:1px solid var(--line-soft);transition:color .2s,padding-left .25s}
+.offcanvas__links a:hover{color:var(--accent);padding-left:14px}
+.offcanvas__bottom{margin-top:auto;display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center;padding-top:34px}
+.offcanvas__social{display:flex;gap:20px;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.offcanvas__social a:hover{color:var(--accent)}
+
+/* page hero */
+.page-hero{position:relative;padding:clamp(140px,18vw,190px) 0 clamp(48px,6vw,72px);overflow:hidden}
+.page-hero .lines{position:absolute;inset:0;z-index:0;display:flex;justify-content:space-between;padding:0 12%;pointer-events:none}
+.page-hero .line{width:1px;background:var(--line-soft)}
+.page-hero .inner{position:relative;z-index:2;max-width:900px}
+.page-hero h1{font-weight:900;letter-spacing:-.035em;line-height:.94;text-transform:uppercase;font-size:clamp(2.4rem,6vw,5rem);margin:18px 0 0}
+.page-hero .lead{color:rgba(255,255,255,.8);max-width:560px;margin-top:22px;font-size:1rem}
+.page-hero .star{position:absolute;z-index:1;right:8%;top:24%;width:54px;height:54px;color:var(--accent);opacity:.9;animation:spinSlow 18s linear infinite}
+.page-hero .star svg{width:100%;height:100%}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+@media(max-width:991px){.page-hero .star{display:none}}
+
+/* portfolio */
+.portfolio{padding-top:clamp(24px,4vw,48px)}
+.portfolio__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.pf{position:relative;border-radius:6px;overflow:hidden;background:#111;aspect-ratio:16/10;transition:transform .5s var(--ease)}
+.pf .media{position:absolute;inset:0;background:linear-gradient(150deg,#1a1a1a,#0a0a0a);display:grid;place-items:center}
+.pf .media .ph{color:rgba(255,255,255,.35)}
+.pf .media .ph svg{width:58px;height:58px}
+.pf .media img{width:100%;height:100%;object-fit:cover;object-position:top center}
+.pf .media--browser{display:block;background:#0d0d0d}
+.pf .browser{position:absolute;inset:0;display:flex;flex-direction:column}
+.pf .browser__bar{height:30px;display:flex;align-items:center;gap:6px;padding:0 12px;background:#1c1c1c;border-bottom:1px solid rgba(255,255,255,.08);flex:0 0 auto}
+.pf .browser__bar .bd{width:8px;height:8px;border-radius:50%;background:#555}
+.pf .browser__bar .bd1{background:#ff5f57}
+.pf .browser__bar .bd2{background:#febc2e}
+.pf .browser__bar .bd3{background:#28c840}
+.pf .browser__url{margin-left:8px;flex:1;font-size:.66rem;color:rgba(255,255,255,.55);background:rgba(255,255,255,.06);border-radius:99px;padding:3px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pf .browser__view{position:relative;flex:1;overflow:hidden;background:#0a0a0a}
+.pf .browser__view img{width:100%;height:100%;object-fit:contain;object-position:top center;transition:transform .7s var(--ease)}
+.pf:hover .browser__view img{transform:scale(1.02)}
+.pf .overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.1),rgba(0,0,0,.55));opacity:0;transition:opacity .4s}
+/* title selalu terbaca — tidak hanya saat hover (perangkat sentuh tidak punya hover) */
+.pf .content{position:absolute;left:0;right:0;bottom:0;padding:24px;display:flex;align-items:center;justify-content:space-between;gap:14px;transform:none;opacity:1;background:linear-gradient(180deg,transparent,rgba(0,0,0,.78));transition:transform .4s var(--ease),opacity .4s}
+.pf .content h4{font-size:1.15rem;font-weight:700}
+.pf .content .arr{width:44px;height:44px;border-radius:50%;background:var(--accent);color:#000;display:grid;place-items:center;flex:0 0 auto}
+.pf .content .arr svg{width:18px;height:18px}
+.pf .badge{position:absolute;top:16px;left:16px;z-index:2;background:var(--accent);color:#000;font-weight:700;font-size:.68rem;letter-spacing:.06em;padding:6px 12px;border-radius:99px}
+.pf .media--browser ~ .badge{top:42px;left:12px}
+.pf:hover .overlay{opacity:1}
+.pf:hover{transform:translateY(-4px)}
+.pf--alt{background:#000;border:1px solid var(--accent);display:grid;place-items:center;text-align:center;padding:30px}
+.pf--alt .alt-in{display:flex;flex-direction:column;align-items:center;gap:26px}
+.pf--alt h4{font-size:1.3rem;text-transform:uppercase;letter-spacing:.04em;font-weight:800}
+.pf--alt .arr{width:64px;height:64px;border-radius:50%;border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center}
+.pf--alt .arr svg{width:24px;height:24px}
+.pf--alt .dots{display:grid;grid-template-columns:repeat(4,6px);gap:6px}
+.pf--alt .dots i{width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.35)}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:36px}
+.filter-btn{padding:9px 20px;border-radius:999px;border:1px solid var(--line);color:var(--muted);font-weight:600;font-size:.8rem;letter-spacing:.04em;transition:all .2s}
+.filter-btn:hover{color:#fff;border-color:#fff}
+.filter-btn.active{background:#fff;color:#000;border-color:#fff}
+@media(max-width:1080px){.portfolio__grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.portfolio__grid{grid-template-columns:1fr}}
+
+/* CTA */
+.cta-band{border-block:1px solid var(--line-soft);background:#050505;text-align:center;padding:clamp(56px,7vw,90px) 0}
+.cta-band h2{font-size:clamp(1.6rem,3.4vw,2.8rem);font-weight:800;text-transform:uppercase;max-width:760px;margin:0 auto 18px}
+.cta-band p{color:var(--muted);max-width:520px;margin:0 auto 30px}
+
+/* footer marquee + footer */
+.footer-marquee{overflow:hidden;border-block:1px solid var(--line-soft);padding:30px 0}
+.footer-marquee .track{display:flex;width:max-content;animation:marq 28s linear infinite}
+.footer-marquee .item{display:inline-flex;align-items:center;gap:40px;padding-right:40px}
+.footer-marquee .item a{font-size:clamp(2.6rem,8vw,6.5rem);font-weight:900;text-transform:uppercase;letter-spacing:-.03em;line-height:1;white-space:nowrap;color:#fff}
+.footer-marquee .item .out{-webkit-text-stroke:2px rgba(255,255,255,.5);color:transparent}
+.footer-marquee .item .arw{color:var(--accent);font-size:.42em;display:inline-flex}
+.footer-marquee .item .arw svg{width:1em;height:1em}
+@keyframes marq{to{transform:translateX(-50%)}}
+.footer{padding:64px 0 34px;position:relative;overflow:hidden}
+.footer .row{display:grid;grid-template-columns:1.4fr .8fr 1fr;gap:40px}
+.footer .brand img{height:44px;margin-bottom:20px}
+.footer p.about{color:var(--muted);max-width:320px;margin-bottom:22px}
+.footer .contact-line{display:flex;flex-wrap:wrap;gap:26px;color:var(--muted);font-size:.9rem}
+.footer .contact-line a:hover{color:var(--accent)}
+.footer h4{font-size:.95rem;font-weight:700;margin-bottom:18px;color:#fff}
+.footer ul{list-style:none;display:grid;gap:12px}
+.footer ul a{color:var(--muted);font-size:.92rem;transition:color .2s}
+.footer ul a:hover{color:var(--accent)}
+.footer-bottom{margin-top:50px;padding-top:24px;border-top:1px solid var(--line-soft);display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-size:.82rem;color:var(--muted2)}
+.footer .glow{position:absolute;right:-10%;bottom:-40%;width:60%;height:120%;background:radial-gradient(circle,rgba(255,255,255,.05),transparent 60%);pointer-events:none}
+@media(max-width:767px){.footer .row{grid-template-columns:1fr;gap:30px}}
+
+/* back to top */
+.to-top{position:fixed;right:26px;bottom:26px;z-index:900;width:52px;height:52px;border-radius:50%;border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transform:translateY(10px);transition:all .3s}
+.to-top.show{opacity:1;visibility:visible;transform:none}
+.to-top:hover{background:var(--accent);color:#000}
+.to-top svg{width:20px;height:20px}
+
+/* reveal */
+.fade-top,.fade-left,.fade-right{opacity:0;will-change:transform,opacity}
+.fade-top{transform:translateY(70px) scale(.96)}
+.fade-left{transform:translateX(-60px) scale(.94)}
+.fade-right{transform:translateX(60px) scale(.94)}
+.fade-top.in,.fade-left.in,.fade-right.in{opacity:1;transform:none;transition:opacity .9s var(--ease),transform .9s var(--ease)}
+@media(max-width:991px){.fade-left,.fade-right{transform:translateY(44px) scale(.98)}}
+@media(prefers-reduced-motion:reduce){.fade-top,.fade-left,.fade-right{opacity:1!important;transform:none!important}}
+/* GSAP yang menggerakkan — matikan transisi CSS agar tidak berebut */
+html.gsap-anim .fade-top,html.gsap-anim .fade-left,html.gsap-anim .fade-right,
+html.gsap-anim .title-anim .c{transition:none}
+
+/* title-anim */
+.title-anim{overflow:hidden}
+.title-anim .word{display:inline-block;white-space:nowrap}
+.title-anim .c{display:inline-block;opacity:0;transform:translateX(40px)}
+.title-anim.in .c{opacity:1;transform:none;transition:opacity .5s var(--ease),transform .5s var(--ease)}
+@media(prefers-reduced-motion:reduce){.title-anim .c{opacity:1!important;transform:none!important}}
+
+/* responsive containers */
+@media(max-width:767px){.container{padding:0 22px}}
+</style>
+<noscript><style>.fade-top,.fade-left,.fade-right,.title-anim .c,[data-hero]{opacity:1!important;transform:none!important}</style></noscript>
+<style id="tech-theme">
+/* ===== Tech Grid + Glow + tonal — disamakan dengan Beranda ===== */
+body{background-color:#000;background-image:radial-gradient(60% 55% at 82% 6%, rgba(255,116,37,.13), transparent 60%),radial-gradient(55% 60% at 8% 96%, rgba(255,116,37,.07), transparent 62%),linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);background-size:auto,auto,56px 56px,56px 56px;background-position:center;background-attachment:fixed;background-repeat:no-repeat,no-repeat,repeat,repeat}
+main > .section{position:relative}
+main > .section.band-raise{background:#0b0b0f;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.section.cta{background:#0b0b0f;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.cta-band{background:#0b0b0f;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.hero,.page-hero,.section.cta,.cta-band{position:relative}
+.hero::before,.page-hero::before,.section.cta::before,.cta-band::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:radial-gradient(48% 62% at 20% 22%, rgba(255,116,37,.11), transparent 62%)}
+.hero>.container,.page-hero>.container,.section.cta>.container,.cta-band>.container{position:relative;z-index:1}
+.card{background:#131318;border:1px solid rgba(255,255,255,.06);box-shadow:0 16px 40px -26px rgba(0,0,0,.95)}
+.pf{background:#131318}
+</style>
+</head>
+<body>
+<div id="preloader"><div class="loader-ring"></div></div>
+
+<div class="mouseCursor cursor-outer" id="cursorOuter"></div>
+<div class="mouseCursor cursor-inner" id="cursorInner"><span>Drag</span></div>
+
+<header class="header" id="header">
+  <div class="container nav">
+    <a href="/" class="navbar__logo" aria-label="Arthfael beranda"><img src="/assets/img/logo-landscape-light.webp" alt="ARTHFAEL.ID" /></a>
+    <div class="navbar__options">
+      <nav class="nav-desktop" aria-label="Navigasi utama">
+        <a href="/">Beranda</a>
+        <a href="/layanan.html">Layanan</a>
+        <a href="/portofolio.html" class="active">Portofolio</a>
+        <a href="/tentang.html">Tentang</a>
+        <a href="/kontak.html">Kontak</a>
+      </nav>
+      <button class="menu-btn" id="menuBtn" aria-label="Buka menu"><i></i><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<div class="offcanvas" id="offcanvas">
+  <div class="offcanvas__top">
+    <img src="/assets/img/logo-landscape-light.webp" alt="ARTHFAEL.ID" />
+    <button class="offcanvas__close" id="offcanvasClose" aria-label="Tutup menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </div>
+  <nav class="offcanvas__links">
+    <a href="/">Beranda</a>
+    <a href="/layanan.html">Layanan</a>
+    <a href="/portofolio.html">Portofolio</a>
+    <a href="/tentang.html">Tentang</a>
+    <a href="/kontak.html">Kontak</a>
+  </nav>
+  <div class="offcanvas__bottom">
+    <a href="/kontak.html" class="btn btn--primary" data-wa>Konsultasi</a>
+    <div class="offcanvas__social" id="ocSocial"></div>
+  </div>
+</div>
+
+<main>
+  <!-- ============ PAGE HERO ============ -->
+  <section class="page-hero">
+    <div class="lines"><span class="line"></span><span class="line"></span><span class="line"></span><span class="line"></span><span class="line"></span></div>
+    <div class="star"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 0 2.6 8.4L23 11l-8.4 2.6L12 22l-2.6-8.4L1 11l8.4-2.6L12 0Z"/></svg></div>
+    <div class="container">
+      <div class="inner">
+        <span class="sub-title fade-top">Portofolio</span>
+        <h1 class="title-anim" data-htxt="portofolio_hero_title">Semua Karya <span class="stroke">Kami</span></h1>
+        <p class="lead fade-top" data-txt="portofolio_hero_lead">Sebagian proyek yang telah kami kerjakan — mulai dari website institusi dan destinasi wisata hingga aplikasi operasional terpadu. Saring berdasarkan jenis hasil karya.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PORTFOLIO ============ -->
+  <section class="section portfolio">
+    <div class="container">
+      <div class="filters" id="filters"></div>
+      <div class="portfolio__grid" id="workGrid"></div>
+    </div>
+  </section>
+
+  <!-- ============ CTA ============ -->
+  <section class="cta-band">
+    <div class="container">
+      <h2 class="title-anim fade-top">Punya Proyek Serupa?</h2>
+      <p class="fade-top">Ceritakan kebutuhan Anda, kami bantu tentukan pendekatan dan teknologi yang paling tepat.</p>
+      <a class="btn btn--primary fade-top" href="/kontak.html" data-wa>Konsultasi via WhatsApp</a>
+    </div>
+  </section>
+</main>
+
+<div class="footer-marquee">
+  <div class="track">
+    <div class="item"><a href="/layanan.html">Konten Kreatif</a><span class="arw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></span><a class="out" href="/layanan.html">Solusi Digital</a><span class="arw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></span></div>
+    <div class="item"><a href="/layanan.html">Konten Kreatif</a><span class="arw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></span><a class="out" href="/layanan.html">Solusi Digital</a><span class="arw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></span></div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="glow"></div>
+  <div class="container">
+    <div class="row">
+      <div>
+        <div class="brand"><img src="/assets/img/logo-landscape-light.webp" alt="ARTHFAEL.ID" /></div>
+        <p class="about"><span data-bind="company_name">PT Arthfael Creative Media</span> — <span data-txt="footer_tagline">studio kreatif dan solusi digital dari Ciwidey, Bandung.</span></p>
+        <div class="contact-line">
+          <a data-bind-href="email_href" data-bind="email">arthfael@gmail.com</a>
+          <a data-bind-href="phone_href" data-bind="phone">0821-3032-2023</a>
+        </div>
+      </div>
+      <div>
+        <h4>Jelajahi</h4>
+        <ul>
+          <li><a href="/">Beranda</a></li>
+          <li><a href="/layanan.html">Layanan</a></li>
+          <li><a href="/portofolio.html">Portofolio</a></li>
+          <li><a href="/tentang.html">Tentang</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Layanan</h4>
+        <ul id="footerServices"></ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span id="year"></span> <span data-bind="company_name">PT Arthfael Creative Media</span>. Seluruh hak cipta dilindungi.</span>
+      <span data-bind="site_name">ARTHFAEL.ID</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="Ke atas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+<script src="/assets/js/vendor/gsap.min.js" defer></script>
+<script src="/assets/js/vendor/ScrollTrigger.min.js" defer></script>
+<script>
+/* ============ ARTHFAEL front-end — Portofolio (satu file) ============ */
+(function(){
+  'use strict';
+  var $=function(s,c){return (c||document).querySelector(s);};
+  var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s));};
+  var DATA={settings:{},services:[],projects:[],team:[],testimonials:[],clients:[]};
+  var ICONS={
+    palette:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".6" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".6" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".6" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".6" fill="currentColor"/><path d="M12 2a10 10 0 1 0 0 20c.9 0 1.5-.7 1.5-1.5 0-.4-.2-.8-.4-1.1-.2-.3-.4-.6-.4-1 0-.8.6-1.4 1.4-1.4H16a6 6 0 0 0 6-6c0-4.4-4.5-8-10-8Z"/></svg>',
+    camera:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"/><circle cx="12" cy="13" r="3"/></svg>',
+    megaphone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>',
+    code:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>',
+    default:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></svg>',
+    up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>'
+  };
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+
+  async function loadContent(){
+    try{ var r=await fetch('/api/content'); DATA=await r.json(); }catch(e){ console.error('Gagal memuat konten',e); }
+    if(!DATA.settings)DATA.settings={};
+    ['services','projects','team','testimonials','clients'].forEach(function(k){if(!Array.isArray(DATA[k]))DATA[k]=[];});
+  }
+  function applySettings(){
+    var s=DATA.settings||{};
+    $$('[data-bind]').forEach(function(el){var k=el.getAttribute('data-bind');if(s[k]!=null&&s[k]!=='')el.textContent=s[k];});
+    var hrefMap={phone_href:s.phone?('tel:'+String(s.phone).replace(/[^0-9+]/g,'')):'#',email_href:s.email?('mailto:'+s.email):'#'};
+    $$('[data-bind-href]').forEach(function(el){var k=el.getAttribute('data-bind-href');if(hrefMap[k])el.setAttribute('href',hrefMap[k]);});
+    if(s.site_name)document.title='Portofolio — '+s.site_name;
+    applyTexts();
+    bindWa();
+  }
+  function normText(t){return String(t==null?'':t).replace(/\s+/g,' ').trim();}
+  function accentHtml(txt){var str=String(txt==null?'':txt),out='',re=/\*([^*]+)\*/g,m,last=0;while((m=re.exec(str))){out+=esc(str.slice(last,m.index))+'<span class="stroke">'+esc(m[1])+'</span>';last=m.index+m[0].length;}return out+esc(str.slice(last));}
+  function applyTexts(){
+    var s=DATA.settings||{};
+    $$('[data-txt]').forEach(function(el){var k=el.getAttribute('data-txt');if(s[k]!=null&&s[k]!=='')el.textContent=s[k];});
+    $$('[data-htxt]').forEach(function(el){var k=el.getAttribute('data-htxt'),v=s[k];if(v==null||v==='')return;if(normText(el.textContent)===normText(String(v).replace(/\*/g,'')))return;el.innerHTML=accentHtml(v);el.removeAttribute('data-split');if(el.dataset)el.dataset.splitText='';splitChars(el);if(MOTION&&MOTION.gsap){MOTION.titles.delete(el);revealTitle(el);}else{el.classList.add('in');}});
+  }
+  function waHref(){
+    var num=String((DATA.settings||{}).whatsapp||'').replace(/[^0-9]/g,'');
+    return num?('https://wa.me/'+num+'?text='+encodeURIComponent('Halo Arthfael, saya ingin berkonsultasi.')):'/kontak.html';
+  }
+  function bindWa(){
+    var href=waHref();
+    $$('[data-wa]').forEach(function(el){
+      el.setAttribute('href',href);
+      if(href.indexOf('wa.me')>-1){el.setAttribute('target','_blank');el.setAttribute('rel','noopener');}
+      else el.removeAttribute('target');
+    });
+  }
+  function renderSocial(){
+    var ig=String((DATA.settings||{}).instagram||'').trim();
+    var html=ig?('<a href="'+esc(ig)+'" target="_blank" rel="noopener">Instagram</a>'):'';
+    var oc=$('#ocSocial');if(oc)oc.innerHTML=html;
+  }
+  function renderFooterServices(){
+    var box=$('#footerServices');if(!box)return;
+    box.innerHTML=DATA.services.map(function(s){return '<li><a href="/layanan.html">'+esc(s.title)+'</a></li>';}).join('');
+  }
+
+  function renderPortfolio(){
+    var grid=$('#workGrid'),filters=$('#filters');if(!grid)return;
+    var projects=DATA.projects;
+    var cats=['Semua'].concat(projects.map(function(p){return p.category;}).filter(function(v,i,a){return v&&a.indexOf(v)===i;}));
+    filters.innerHTML=cats.map(function(c,i){return '<button class="filter-btn'+(i===0?' active':'')+'" data-cat="'+esc(c)+'">'+esc(c)+'</button>';}).join('');
+    function draw(cat){
+      var list=cat==='Semua'?projects:projects.filter(function(p){return p.category===cat;});
+      var html=list.map(function(p){
+        var featured=Number(p.featured)===1;
+        var icon=p.category==='Aplikasi'?'code':(p.category==='Konten'?'camera':(p.category==='Visual'?'palette':'megaphone'));
+        var media;
+        if(p.image){
+          var host='';
+          try{host=p.url?new URL(p.url).hostname.replace(/^www\./,''):'';}catch(e){host='';}
+          media='<div class="media media--browser"><div class="browser"><div class="browser__bar"><span class="bd bd1"></span><span class="bd bd2"></span><span class="bd bd3"></span><span class="browser__url">'+(host?esc(host):'preview')+'</span></div><div class="browser__view"><img src="'+esc(p.image)+'" alt="'+esc(p.title)+'" loading="lazy"/></div></div></div>';
+        }else{
+          media='<div class="media"><span class="ph">'+ICONS[icon]+'</span></div>';
+        }
+        var inner=media+'<div class="overlay"></div>'+(featured?'<span class="badge">Unggulan</span>':'')+
+          '<div class="content"><h4>'+esc(p.title)+'</h4><span class="arr">'+ICONS.up+'</span></div>';
+        return '<a class="pf fade-top" href="/proyek.html?id='+encodeURIComponent(p.id)+'">'+inner+'</a>';
+      }).join('');
+      var alt='<div class="pf pf--alt fade-top"><div class="alt-in"><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><h4>Punya Proyek<br>Serupa?</h4><a href="/kontak.html" data-wa class="arr">'+ICONS.up+'</a></div></div>';
+      grid.innerHTML=html+alt;
+      observeReveals();
+    }
+    filters.addEventListener('click',function(e){var b=e.target.closest('.filter-btn');if(!b)return;$$('.filter-btn',filters).forEach(function(x){x.classList.remove('active');});b.classList.add('active');draw(b.dataset.cat);});
+    draw('Semua');
+  }
+
+  /* ---------- motion engine (GSAP + fallback) ---------- */
+  var MOTION={gsap:false,reduced:false,done:new WeakSet(),titles:new WeakSet()};
+  function initMotion(){
+    MOTION.reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(MOTION.reduced||!window.gsap||!window.ScrollTrigger){
+      if(!window.gsap&&!MOTION.reduced)console.warn('GSAP tidak tersedia — memakai animasi CSS dasar.');
+      if(MOTION.reduced){$$('.fade-top,.fade-left,.fade-right,.title-anim').forEach(function(el){el.classList.add('in');});}
+      return;
+    }
+    MOTION.gsap=true;
+    document.documentElement.classList.add('gsap-anim');
+    gsap.registerPlugin(ScrollTrigger);
+  }
+  /* Start state dari CSS (responsif) — animasi TO resting state agar tidak
+     menulis offset global yang bisa melebarkan halaman di layar sempit. */
+  function revealEl(el){
+    if(MOTION.done.has(el))return;
+    MOTION.done.add(el);
+    var grid=el.closest('.portfolio__grid');
+    var delay=grid?(Array.prototype.indexOf.call(grid.children,el)%3)*0.09:0;
+    gsap.to(el,{opacity:1,x:0,y:0,scale:1,duration:.9,ease:'power3.out',delay:delay,
+      immediateRender:false,overwrite:'auto',
+      onComplete:function(){el.classList.add('in');gsap.set(el,{clearProps:'transform,opacity'});},
+      scrollTrigger:{trigger:el,start:'top 88%',once:true}});
+  }
+  function revealTitle(el){
+    if(MOTION.titles.has(el))return;
+    MOTION.titles.add(el);
+    var chars=$$('.c',el);
+    if(!chars.length)return;
+    gsap.to(chars,{opacity:1,x:0,duration:.55,ease:'power3.out',stagger:.026,
+      immediateRender:false,
+      onComplete:function(){el.classList.add('in');gsap.set(chars,{clearProps:'transform,opacity'});},
+      scrollTrigger:{trigger:el,start:'top 88%',once:true}});
+  }
+  function motionScan(){
+    $$('.fade-top,.fade-left,.fade-right').forEach(revealEl);
+    $$('.title-anim').forEach(revealTitle);
+  }
+
+  /* splitChars: idempoten + pertahankan spasi antar kata */
+  function splitChars(el){
+    if(el.dataset.split)return;
+    el.dataset.split='1';
+    el.dataset.splitText=(el.textContent||'').replace(/\s+/g,' ').trim();
+    var nodes=[],w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null),n;
+    while((n=w.nextNode()))nodes.push(n);
+    var idx=0;
+    nodes.forEach(function(tn){
+      var frag=document.createDocumentFragment();
+      String(tn.textContent||'').split(/(\s+)/).forEach(function(part){
+        if(part==='')return;
+        if(/^\s+$/.test(part)){frag.appendChild(document.createTextNode(part));return;}
+        var word=document.createElement('span');word.className='word';
+        for(var i=0;i<part.length;i++){
+          var c=document.createElement('span');c.className='c';c.textContent=part[i];
+          c.style.transitionDelay=(idx*0.028)+'s';
+          word.appendChild(c);idx++;
+        }
+        frag.appendChild(word);
+      });
+      tn.parentNode.replaceChild(frag,tn);
+    });
+  }
+  function observeReveals(){
+    $$('.title-anim').forEach(function(el){splitChars(el);});
+    if(MOTION.gsap){motionScan();return;}
+    revealItems=[];
+    checkReveal();
+  }
+  var revealItems=[];
+  function collectReveal(){
+    revealItems=[];
+    $$('.title-anim,.fade-top,.fade-left,.fade-right').forEach(function(el){if(!el.classList.contains('in'))revealItems.push(el);});
+  }
+  function checkReveal(){
+    if(MOTION.gsap)return;
+    if(!revealItems.length)collectReveal();
+    var vh=window.innerHeight;
+    for(var i=revealItems.length-1;i>=0;i--){
+      var el=revealItems[i];var rc=el.getBoundingClientRect();
+      if(rc.top<vh-70 && rc.bottom>0){el.classList.add('in');revealItems.splice(i,1);}
+    }
+  }
+  function initScrollFX(){
+    var ticking=false;
+    function onScroll(){if(ticking)return;ticking=true;requestAnimationFrame(function(){checkReveal();ticking=false;});}
+    window.addEventListener('scroll',onScroll,{passive:true});
+    window.addEventListener('resize',onScroll,{passive:true});
+    onScroll();
+  }
+
+  function initNav(){
+    var header=$('#header'),btn=$('#menuBtn'),oc=$('#offcanvas'),close=$('#offcanvasClose');
+    function onScroll(){header.classList.toggle('scrolled',window.scrollY>30);var t=$('#toTop');if(t)t.classList.toggle('show',window.scrollY>600);}
+    onScroll();window.addEventListener('scroll',onScroll,{passive:true});
+    if(btn)btn.addEventListener('click',function(){oc.classList.add('open');document.body.style.overflow='hidden';});
+    function shut(){oc.classList.remove('open');document.body.style.overflow='';}
+    if(close)close.addEventListener('click',shut);
+    if(oc)$$('a',oc).forEach(function(a){a.addEventListener('click',shut);});
+    var t=$('#toTop');if(t)t.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+  }
+  function initCursor(){
+    if(window.matchMedia('(hover:none)').matches||window.innerWidth<992)return;
+    var outer=$('#cursorOuter'),inner=$('#cursorInner');if(!outer||!inner)return;
+    var mx=innerWidth/2,my=innerHeight/2,ox=mx,oy=my;
+    window.addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;inner.style.transform='translate('+mx+'px,'+my+'px)';document.body.classList.add('cursor-on');});
+    (function loop(){ox+=(mx-ox)*0.16;oy+=(my-oy)*0.16;outer.style.transform='translate('+ox+'px,'+oy+'px)';requestAnimationFrame(loop);})();
+    $$('a,button,.pf').forEach(function(el){
+      el.addEventListener('mouseenter',function(){outer.classList.add('hover');});
+      el.addEventListener('mouseleave',function(){outer.classList.remove('hover');});
+    });
+    $$('.portfolio__grid').forEach(function(el){
+      el.addEventListener('mouseenter',function(){outer.classList.add('drag');});
+      el.addEventListener('mouseleave',function(){outer.classList.remove('drag');});
+    });
+  }
+  function initPreloader(){
+    var pre=$('#preloader');if(!pre)return;
+    function hide(){pre.classList.add('done');setTimeout(function(){pre.style.display='none';},700);}
+    window.addEventListener('load',function(){setTimeout(hide,500);});
+    setTimeout(hide,2600);
+  }
+
+  async function init(){
+    initPreloader();initCursor();initMotion();initNav();
+    var y=$('#year');if(y)y.textContent=new Date().getFullYear();
+    await loadContent();
+    applySettings();
+    renderSocial();renderFooterServices();renderPortfolio();
+    bindWa();
+    observeReveals();
+    initScrollFX();
+  }
+  if(document.readyState!=='loading')init();else document.addEventListener('DOMContentLoaded',init);
+})();
+</script>
+</body>
+</html>

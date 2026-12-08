@@ -1,0 +1,25 @@
+# dependencies
+node_modules/
+
+# database & secrets (jangan di-commit)
+data/arthfael.db
+data/arthfael.db-*
+data/.session_secret
+data/.admin_credentials.txt
+
+# logs
+*.log
+
+# QA artifacts & berkas coretan
+_qa/
+_ovf*.js
+_qa.js
+
+# dokumen besar & materi mentah (bukan bagian web)
+*.pdf
+_Company Profile PT ARTHFAEL CREATIVE MEDIA/
+asset/
+
+# OS
+.DS_Store
+Thumbs.db
