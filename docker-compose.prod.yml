@@ -1,0 +1,37 @@
+# docker-compose untuk SERVER (memakai image dari GHCR, bukan build lokal).
+# Jalankan:  docker compose -f docker-compose.prod.yml up -d
+#
+# Situs akan tersedia di  http://SERVER:8080
+# Ganti port host bila perlu pada bagian "ports".
+
+services:
+  arthfael:
+    image: ghcr.io/viqri19/arthfael-id:latest
+    container_name: arthfael-web
+    restart: unless-stopped
+    ports:
+      - "8080:3000"
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      # Dipakai HANYA saat database masih kosong (seed admin pertama kali).
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      # Kosongkan agar dibuat otomatis (disimpan di data/.session_secret).
+      SESSION_SECRET: ${SESSION_SECRET:-}
+    volumes:
+      # Volume permanen: data SQLite & gambar upload tidak hilang saat redeploy.
+      - arthfael_data:/app/data
+      - arthfael_uploads:/app/public/uploads
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/content').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  # Nama eksplisit agar mudah untuk seed & backup (lihat DEPLOY.md).
+  arthfael_data:
+    name: arthfael_data
+  arthfael_uploads:
+    name: arthfael_uploads
