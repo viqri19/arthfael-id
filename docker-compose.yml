@@ -1,0 +1,26 @@
+services:
+  arthfael:
+    build: .
+    image: arthfael-id:latest
+    container_name: arthfael-web
+    restart: unless-stopped
+    ports:
+      # host:container  ->  situs di http://localhost:8080
+      # (container tetap pakai 3000; port 3000 di host dipakai dev server lokal)
+      - "8080:3000"
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      # Dipakai HANYA saat database masih kosong (seed admin pertama kali)
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      SESSION_SECRET: ${SESSION_SECRET:-}
+    volumes:
+      # Data SQLite & gambar upload harus persisten di luar container
+      - ./data:/app/data
+      - ./public/uploads:/app/public/uploads
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/content').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s

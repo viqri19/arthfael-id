@@ -6,6 +6,7 @@ data/arthfael.db
 data/arthfael.db-*
 data/.session_secret
 data/.admin_credentials.txt
+.env
 
 # logs
 *.log

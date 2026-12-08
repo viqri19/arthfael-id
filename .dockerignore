@@ -1,0 +1,18 @@
+node_modules
+.git
+.gitignore
+_qa
+_ovf*.js
+_qa.js
+*.pdf
+asset
+_Company Profile PT ARTHFAEL CREATIVE MEDIA
+data
+tools
+docs
+README.md
+docker-compose.yml
+Dockerfile
+.dockerignore
+.env
+.env.example
